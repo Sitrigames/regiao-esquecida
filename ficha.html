@@ -1,555 +1,647 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Ficha - Região Esquecida</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha Pokémon</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <main class="ficha-container">
 
-    <main class="ficha">
+    <header class="cabecalho-ficha">
+      <div>
+        <h1>Ficha Pokémon</h1>
+        <p>Região Esquecida</p>
+      </div>
+      <button id="botaoSalvar" onclick="salvarFicha()">Salvar ficha</button>
+    </header>
 
-        <h1>REGIÃO ESQUECIDA</h1>
-        <h2>Ficha do Pokémon</h2>
+    <p id="mensagem" class="mensagem"></p>
 
+    <!-- IDENTIDADE -->
+    <section class="painel">
+      <h2>Identidade</h2>
 
-        <!-- INFORMAÇÕES -->
+      <div class="grade-identidade">
+        <label>
+          Nome
+          <input type="text" id="nome" placeholder="Nome do Pokémon">
+        </label>
 
-        <h2>Informações</h2>
+        <label>
+          Espécie
+          <input type="text" id="especie" placeholder="Espécie">
+        </label>
 
-        <label>Nome</label>
-        <input type="text" id="nome" placeholder="Nome do Pokémon">
+        <label>
+          Natureza
+          <input type="text" id="natureza" placeholder="Natureza">
+        </label>
 
-        <label>Espécie</label>
-        <input type="text" id="especie" placeholder="Espécie">
+        <label>
+          Tipo 1
+          <input type="text" id="tipo1" placeholder="Tipo principal">
+        </label>
 
-        <label>Tipo 1</label>
-        <input type="text" id="tipo1" placeholder="Tipo">
+        <label>
+          Tipo 2
+          <input type="text" id="tipo2" placeholder="Tipo secundário">
+        </label>
 
-        <label>Tipo 2</label>
-        <input type="text" id="tipo2" placeholder="Tipo">
+        <label>
+          Habilidade
+          <input type="text" id="habilidade" placeholder="Habilidade">
+        </label>
 
-        <label>Habilidade</label>
-        <input type="text" id="habilidade" placeholder="Habilidade">
+        <label>
+          Item equipado
+          <input type="text" id="itemEquipado" placeholder="Item equipado">
+        </label>
 
+        <label>
+          Condição
+          <select id="condicao">
+            <option value="Normal">Normal</option>
+            <option value="Envenenado">Envenenado</option>
+            <option value="Queimado">Queimado</option>
+            <option value="Paralisado">Paralisado</option>
+            <option value="Congelado">Congelado</option>
+            <option value="Adormecido">Adormecido</option>
+            <option value="Confuso">Confuso</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </label>
+      </div>
+    </section>
 
-        <!-- PROGRESSÃO -->
+    <!-- PROGRESSÃO -->
+    <section class="painel">
+      <h2>Progressão</h2>
 
-  <h2>Progressão</h2>
-
-<p>
-    Nível:
-    <strong id="nivel">5</strong>
-</p>
-
-<div>
-    <label>XP</label>
-
-    <div class="xp-controle">
-        <button type="button" onclick="removerXP()">−</button>
-
-        <span id="xp">0</span>
-
-        <button type="button" onclick="adicionarXP()">+</button>
-    </div>
-
-    <label>Quantidade de XP</label>
-    <input type="number" id="xpGanho" min="1" placeholder="Quanto XP?">
-
-    <p>
-        Próximo nível:
-        <span id="xpNecessario">100</span> XP
-    </p>
-</div>
-        <!-- HP -->
-
-        <h2>HP</h2>
-
-        <p>
-            <strong id="hpAtual">20</strong>
-            /
-            <strong id="hpMaximo">20</strong>
-        </p>
-
-        <div class="barra-hp">
-
-            <div
-                id="barraHP"
-                class="hp-atual">
-            </div>
-
+      <div class="grade-progressao">
+        <div class="informacao">
+          <span>Nível</span>
+          <strong id="nivel">5</strong>
         </div>
 
-        <input
-            type="number"
-            id="valorHP"
-            placeholder="Quantidade"
-        >
+        <div class="informacao">
+          <span>Experiência</span>
+          <strong><span id="xp">0</span> / <span id="xpNecessario">100</span></strong>
+        </div>
 
-        <button onclick="receberDano()">
-            Receber dano
-        </button>
+        <div class="informacao">
+          <span>Pontos disponíveis</span>
+          <strong id="pontos">10</strong>
+        </div>
+      </div>
 
-        <button onclick="receberCura()">
-            Receber cura
-        </button>
+      <div class="controle-xp">
+        <label for="xpGanho">Quantidade de XP</label>
+        <input type="number" id="xpGanho" min="0" value="0">
 
+        <button onclick="adicionarXP()">Adicionar XP</button>
+        <button onclick="removerXP()">Remover XP</button>
+      </div>
+    </section>
 
-        <h3>Distribuir pontos</h3>
+    <!-- VIDA -->
+    <section class="painel">
+      <h2>Vitalidade</h2>
 
-        <p>
-            HP Máximo:
+      <div class="vida-informacoes">
+        <div>
+          <span>HP atual</span>
+          <strong id="hpAtual">20</strong>
+          /
+          <strong id="hpMaximo">20</strong>
+        </div>
+
+        <div>
+          <span>HP pelo atributo</span>
+          <strong id="hpMaximoAtributo">20</strong>
+        </div>
+      </div>
+
+      <div class="barra-vida">
+        <div id="barraHP" class="barra-vida-preenchimento"></div>
+      </div>
+
+      <div class="controle-vida">
+        <label for="valorHP">Quantidade</label>
+        <input type="number" id="valorHP" min="0" value="0">
+
+        <button onclick="receberDano()">Receber dano</button>
+        <button onclick="receberCura()">Receber cura</button>
+      </div>
+    </section>
+
+    <!-- PP -->
+    <section class="painel">
+      <h2>Energia</h2>
+
+      <div class="pp-informacoes">
+        <span>PP atual:</span>
+        <strong id="pp">30</strong>
+        <span>/ 30</span>
+      </div>
+
+      <div class="controle-pp">
+        <button onclick="removerPP()">- Gastar PP</button>
+        <button onclick="adicionarPP()">+ Recuperar PP</button>
+      </div>
+    </section>
+
+    <!-- ATRIBUTOS -->
+    <section class="painel">
+      <h2>Atributos</h2>
+
+      <p class="descricao-secao">
+        Distribua seus pontos entre os atributos. Cada atributo possui
+        seu próprio nível e quantidade de dados.
+      </p>
+
+      <div class="lista-atributos">
+
+        <article class="atributo">
+          <div class="atributo-cabecalho">
+            <h3>HP</h3>
             <strong id="hpMaximoAtributo">20</strong>
+          </div>
+          <div class="atributo-controles">
+            <button onclick="diminuirAtributo('hp')">-</button>
+            <button onclick="aumentarAtributo('hp')">+</button>
+          </div>
+        </article>
 
-            <button onclick="aumentarAtributo('hp')">
-                +
-            </button>
-        </p>
+        <article class="atributo">
+          <div class="atributo-cabecalho">
+            <h3>Ataque (AT)</h3>
+            <strong id="at">10</strong>
+          </div>
+          <div class="atributo-dados">
+            Nível <strong id="atNivel">1</strong>
+            <span>Dados: <strong id="atDados">1d15</strong></span>
+          </div>
+          <div class="atributo-controles">
+            <button onclick="diminuirAtributo('at')">-</button>
+            <button onclick="aumentarAtributo('at')">+</button>
+          </div>
+        </article>
 
+        <article class="atributo">
+          <div class="atributo-cabecalho">
+            <h3>Defesa (DF)</h3>
+            <strong id="df">10</strong>
+          </div>
+          <div class="atributo-dados">
+            Nível <strong id="dfNivel">1</strong>
+            <span>Dados: <strong id="dfDados">1d15</strong></span>
+          </div>
+          <div class="atributo-controles">
+            <button onclick="diminuirAtributo('df')">-</button>
+            <button onclick="aumentarAtributo('df')">+</button>
+          </div>
+        </article>
 
-        <!-- ATRIBUTOS -->
+        <article class="atributo">
+          <div class="atributo-cabecalho">
+            <h3>Saúde (SA)</h3>
+            <strong id="sa">10</strong>
+          </div>
+          <div class="atributo-dados">
+            Nível <strong id="saNivel">1</strong>
+            <span>Dados: <strong id="saDados">1d15</strong></span>
+          </div>
+          <div class="atributo-controles">
+            <button onclick="diminuirAtributo('sa')">-</button>
+            <button onclick="aumentarAtributo('sa')">+</button>
+          </div>
+        </article>
 
-       <h2>Atributos</h2>
+        <article class="atributo">
+          <div class="atributo-cabecalho">
+            <h3>Defesa Especial (SD)</h3>
+            <strong id="sd">10</strong>
+          </div>
+          <div class="atributo-dados">
+            Nível <strong id="sdNivel">1</strong>
+            <span>Dados: <strong id="sdDados">1d15</strong></span>
+          </div>
+          <div class="atributo-controles">
+            <button onclick="diminuirAtributo('sd')">-</button>
+            <button onclick="aumentarAtributo('sd')">+</button>
+          </div>
+        </article>
 
-<p>
-    Pontos para distribuir:
-    <strong id="pontos">10</strong>
-</p>
+        <article class="atributo">
+          <div class="atributo-cabecalho">
+            <h3>Velocidade (SP)</h3>
+            <strong id="sp">10</strong>
+          </div>
+          <div class="atributo-dados">
+            Nível <strong id="spNivel">1</strong>
+            <span>Dados: <strong id="spDados">1d15</strong></span>
+          </div>
+          <div class="atributo-controles">
+            <button onclick="diminuirAtributo('sp')">-</button>
+            <button onclick="aumentarAtributo('sp')">+</button>
+          </div>
+        </article>
 
-        <p>
-            Pontos disponíveis:
-            <strong id="pontos">0</strong>
-        </p>
+      </div>
+    </section>
 
-        <div class="atributos">
+    <!-- PERÍCIAS -->
+    <section class="painel">
+      <h2>Perícias</h2>
 
-            <div>
-                <strong>AT</strong>
-                <p id="at">10</p>
-                <button onclick="aumentarAtributo('at')">+</button>
-            </div>
+      <p class="descricao-secao">
+        Os pontos de perícia são recebidos conforme os investimentos
+        realizados nos atributos.
+      </p>
 
-            <div>
-                <strong>DF</strong>
-                <p id="df">10</p>
-                <button onclick="aumentarAtributo('df')">+</button>
-            </div>
+      <div class="lista-pericias">
 
-            <div>
-                <strong>SA</strong>
-                <p id="sa">10</p>
-                <button onclick="aumentarAtributo('sa')">+</button>
-            </div>
+        <article class="grupo-pericia">
+          <h3>Ataque (AT)</h3>
+          <p>Pontos disponíveis: <strong id="pontosPericiaAT">0</strong></p>
+          <p>Restantes: <strong id="periciasRestantesAT">0</strong></p>
 
-            <div>
-                <strong>SD</strong>
-                <p id="sd">10</p>
-                <button onclick="aumentarAtributo('sd')">+</button>
-            </div>
+          <div class="pericia">
+            <span>Combate</span>
+            <strong id="valorcombate">0</strong>
+            <span id="dadoscombate">1d4</span>
+          </div>
 
-            <div>
-                <strong>SP</strong>
-                <p id="sp">10</p>
-                <button onclick="aumentarAtributo('sp')">+</button>
-            </div>
+          <div class="pericia">
+            <span>Força</span>
+            <strong id="valorforca">0</strong>
+            <span id="dadosforca">1d4</span>
+          </div>
+        </article>
 
+        <article class="grupo-pericia">
+          <h3>Defesa (DF)</h3>
+          <p>Pontos disponíveis: <strong id="pontosPericiaDF">0</strong></p>
+          <p>Restantes: <strong id="periciasRestantesDF">0</strong></p>
+
+          <div class="pericia">
+            <span>Resistência</span>
+            <strong id="valorresistencia">0</strong>
+            <span id="dadosresistencia">1d4</span>
+          </div>
+
+          <div class="pericia">
+            <span>Resiliência</span>
+            <strong id="valorresiliencia">0</strong>
+            <span id="dadosresiliencia">1d4</span>
+          </div>
+        </article>
+
+        <article class="grupo-pericia">
+          <h3>Saúde (SA)</h3>
+          <p>Pontos disponíveis: <strong id="pontosPericiaSA">0</strong></p>
+          <p>Restantes: <strong id="periciasRestantesSA">0</strong></p>
+
+          <div class="pericia">
+            <span>Controle de Energia</span>
+            <strong id="valorcontroleEnergia">0</strong>
+            <span id="dadoscontroleEnergia">1d4</span>
+          </div>
+
+          <div class="pericia">
+            <span>Conhecimento</span>
+            <strong id="valorconhecimento">0</strong>
+            <span id="dadosconhecimento">1d4</span>
+          </div>
+        </article>
+
+        <article class="grupo-pericia">
+          <h3>Defesa Especial (SD)</h3>
+          <p>Pontos disponíveis: <strong id="pontosPericiaSD">0</strong></p>
+          <p>Restantes: <strong id="periciasRestantesSD">0</strong></p>
+
+          <div class="pericia">
+            <span>Concentração</span>
+            <strong id="valorconcentracao">0</strong>
+            <span id="dadosconcentracao">1d4</span>
+          </div>
+
+          <div class="pericia">
+            <span>Vontade</span>
+            <strong id="valorvontade">0</strong>
+            <span id="dadosvontade">1d4</span>
+          </div>
+        </article>
+
+        <article class="grupo-pericia">
+          <h3>Velocidade (SP)</h3>
+          <p>Pontos disponíveis: <strong id="pontosPericiaSP">0</strong></p>
+          <p>Restantes: <strong id="periciasRestantesSP">0</strong></p>
+
+          <div class="pericia">
+            <span>Furtividade</span>
+            <strong id="valorfurtividade">0</strong>
+            <span id="dadosfurtividade">1d4</span>
+          </div>
+
+          <div class="pericia">
+            <span>Reflexos</span>
+            <strong id="valorreflexos">0</strong>
+            <span id="dadosreflexos">1d4</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- GOLPES -->
+    <section class="painel">
+      <h2>Golpes</h2>
+
+      <div class="lista-golpes">
+
+        <article class="golpe">
+          <h3>Golpe 1</h3>
+
+          <label>
+            Nome
+            <input type="text" id="golpe1Nome">
+          </label>
+
+          <label>
+            Tipo
+            <input type="text" id="golpe1Tipo">
+          </label>
+
+          <label>
+            Categoria
+            <select id="golpe1Categoria">
+              <option value="">Selecione</option>
+              <option value="Físico">Físico</option>
+              <option value="Especial">Especial</option>
+              <option value="Status">Status</option>
+            </select>
+          </label>
+
+          <label>
+            Poder
+            <input type="number" id="golpe1Poder" min="0">
+          </label>
+
+          <label>
+            Precisão
+            <input type="text" id="golpe1Precisao">
+          </label>
+
+          <label>
+            Efeito
+            <input type="text" id="golpe1Efeito">
+          </label>
+
+          <label>
+            Descrição
+            <textarea id="golpe1Descricao" rows="3"></textarea>
+          </label>
+
+          <p>Dados de dano: <strong id="golpe1Dados">—</strong></p>
+        </article>
+
+        <article class="golpe">
+          <h3>Golpe 2</h3>
+
+          <label>
+            Nome
+            <input type="text" id="golpe2Nome">
+          </label>
+
+          <label>
+            Tipo
+            <input type="text" id="golpe2Tipo">
+          </label>
+
+          <label>
+            Categoria
+            <select id="golpe2Categoria">
+              <option value="">Selecione</option>
+              <option value="Físico">Físico</option>
+              <option value="Especial">Especial</option>
+              <option value="Status">Status</option>
+            </select>
+          </label>
+
+          <label>
+            Poder
+            <input type="number" id="golpe2Poder" min="0">
+          </label>
+
+          <label>
+            Precisão
+            <input type="text" id="golpe2Precisao">
+          </label>
+
+          <label>
+            Efeito
+            <input type="text" id="golpe2Efeito">
+          </label>
+
+          <label>
+            Descrição
+            <textarea id="golpe2Descricao" rows="3"></textarea>
+          </label>
+
+          <p>Dados de dano: <strong id="golpe2Dados">—</strong></p>
+        </article>
+
+        <div id="camposGolpe3" class="golpe-bloqueavel">
+          <article class="golpe">
+            <h3>Golpe 3</h3>
+
+            <label>
+              Nome
+              <input type="text" id="golpe3Nome">
+            </label>
+
+            <label>
+              Tipo
+              <input type="text" id="golpe3Tipo">
+            </label>
+
+            <label>
+              Categoria
+              <select id="golpe3Categoria">
+                <option value="">Selecione</option>
+                <option value="Físico">Físico</option>
+                <option value="Especial">Especial</option>
+                <option value="Status">Status</option>
+              </select>
+            </label>
+
+            <label>
+              Poder
+              <input type="number" id="golpe3Poder" min="0">
+            </label>
+
+            <label>
+              Precisão
+              <input type="text" id="golpe3Precisao">
+            </label>
+
+            <label>
+              Efeito
+              <input type="text" id="golpe3Efeito">
+            </label>
+
+            <label>
+              Descrição
+              <textarea id="golpe3Descricao" rows="3"></textarea>
+            </label>
+
+            <p>Dados de dano: <strong id="golpe3Dados">—</strong></p>
+          </article>
         </div>
 
-
-        <!-- GOLPES -->
-
-       <h2>Golpes</h2>
-
-<div class="pp-controle">
-    <strong>PP dos golpes:</strong>
-
-    <button type="button" onclick="removerPP()">−</button>
-
-    <span id="pp">30</span>/30
-
-    <button type="button" onclick="adicionarPP()">+</button>
-</div>
-
-<div class="golpes">
-    ...
-</div>
-        <div class="golpes">
-
-
-            <!-- GOLPE 1 -->
-
-            <div class="golpe">
-
-                <h3>Golpe 1</h3>
-
-                <label>Nome</label>
-
-                <input
-                    type="text"
-                    id="golpe1Nome"
-                    placeholder="Nome do golpe"
-                >
-
-                <label>Tipo</label>
-
-                <input
-                    type="text"
-                    id="golpe1Tipo"
-                    placeholder="Tipo"
-                >
-
-                <label>Categoria</label>
-
-                <select id="golpe1Categoria">
-
-                    <option value="">
-                        Selecione
-                    </option>
-
-                    <option value="Físico">
-                        Físico
-                    </option>
-
-                    <option value="Especial">
-                        Especial
-                    </option>
-
-                    <option value="Status">
-                        Status
-                    </option>
-
-                </select>
-
-                <label>Dano</label>
-
-                <input
-                    type="number"
-                    id="golpe1Dano"
-                    placeholder="Dano"
-                >
-
-                <label>Precisão</label>
-
-                <input
-                    type="text"
-                    id="golpe1Precisao"
-                    placeholder="Ex: 90"
-                >
-
-            </div>
-
-
-            <!-- GOLPE 2 -->
-
-            <div class="golpe">
-
-                <h3>Golpe 2</h3>
-
-                <label>Nome</label>
-
-                <input
-                    type="text"
-                    id="golpe2Nome"
-                    placeholder="Nome do golpe"
-                >
-
-                <label>Tipo</label>
-
-                <input
-                    type="text"
-                    id="golpe2Tipo"
-                    placeholder="Tipo"
-                >
-
-                <label>Categoria</label>
-
-                <select id="golpe2Categoria">
-
-                    <option value="">
-                        Selecione
-                    </option>
-
-                    <option value="Físico">
-                        Físico
-                    </option>
-
-                    <option value="Especial">
-                        Especial
-                    </option>
-
-                    <option value="Status">
-                        Status
-                    </option>
-
-                </select>
-
-                <label>Dano</label>
-
-                <input
-                    type="number"
-                    id="golpe2Dano"
-                    placeholder="Dano"
-                >
-
-                <label>Precisão</label>
-
-                <input
-                    type="text"
-                    id="golpe2Precisao"
-                    placeholder="Ex: 90"
-                >
-
-            </div>
-
-
-            <!-- GOLPE 3 -->
-
-            <div
-                class="golpe"
-                id="slotGolpe3"
-            >
-
-                <h3>🔒 Golpe 3</h3>
-
-                <p id="bloqueioGolpe3">
-                    Desbloqueia no nível 18.
-                </p>
-
-                <div id="camposGolpe3" style="display: none;">
-
-                    <label>Nome</label>
-
-                    <input
-                        type="text"
-                        id="golpe3Nome"
-                        placeholder="Nome do golpe"
-                    >
-
-                    <label>Tipo</label>
-
-                    <input
-                        type="text"
-                        id="golpe3Tipo"
-                        placeholder="Tipo"
-                    >
-
-                    <label>Categoria</label>
-
-                    <select id="golpe3Categoria">
-
-                        <option value="">
-                            Selecione
-                        </option>
-
-                        <option value="Físico">
-                            Físico
-                        </option>
-
-                        <option value="Especial">
-                            Especial
-                        </option>
-
-                        <option value="Status">
-                            Status
-                        </option>
-
-                    </select>
-
-                    <label>Dano</label>
-
-                    <input
-                        type="number"
-                        id="golpe3Dano"
-                        placeholder="Dano"
-                    >
-
-                    <label>Precisão</label>
-
-                    <input
-                        type="text"
-                        id="golpe3Precisao"
-                        placeholder="Ex: 90"
-                    >
-
-                </div>
-
-            </div>
-
-
-            <!-- GOLPE 4 -->
-
-            <div
-                class="golpe"
-                id="slotGolpe4"
-            >
-
-                <h3>🔒 Golpe 4</h3>
-
-                <p id="bloqueioGolpe4">
-                    Desbloqueia no nível 38.
-                </p>
-
-                <div id="camposGolpe4" style="display: none;">
-
-                    <label>Nome</label>
-
-                    <input
-                        type="text"
-                        id="golpe4Nome"
-                        placeholder="Nome do golpe"
-                    >
-
-                    <label>Tipo</label>
-
-                    <input
-                        type="text"
-                        id="golpe4Tipo"
-                        placeholder="Tipo"
-                    >
-
-                    <label>Categoria</label>
-
-                    <select id="golpe4Categoria">
-
-                        <option value="">
-                            Selecione
-                        </option>
-
-                        <option value="Físico">
-                            Físico
-                        </option>
-
-                        <option value="Especial">
-                            Especial
-                        </option>
-
-                        <option value="Status">
-                            Status
-                        </option>
-
-                    </select>
-
-                    <label>Dano</label>
-
-                    <input
-                        type="number"
-                        id="golpe4Dano"
-                        placeholder="Dano"
-                    >
-
-                    <label>Precisão</label>
-
-                    <input
-                        type="text"
-                        id="golpe4Precisao"
-                        placeholder="Ex: 90"
-                    >
-
-                </div>
-
-            </div>
-
+        <div id="bloqueioGolpe3" class="bloqueio-golpe">
+          <p>O terceiro espaço de golpe será liberado no nível 18.</p>
         </div>
 
-        <h2>Inventário</h2>
+        <div id="camposGolpe4" class="golpe-bloqueavel">
+          <article class="golpe">
+            <h3>Golpe 4</h3>
 
-<div class="inventario">
-    <div class="item-inventario">
-        <input type="text" id="item1Nome" placeholder="Nome do item">
-        <input type="number" id="item1Quantidade" placeholder="Quantidade" min="0">
+            <label>
+              Nome
+              <input type="text" id="golpe4Nome">
+            </label>
+
+            <label>
+              Tipo
+              <input type="text" id="golpe4Tipo">
+            </label>
+
+            <label>
+              Categoria
+              <select id="golpe4Categoria">
+                <option value="">Selecione</option>
+                <option value="Físico">Físico</option>
+                <option value="Especial">Especial</option>
+                <option value="Status">Status</option>
+              </select>
+            </label>
+
+            <label>
+              Poder
+              <input type="number" id="golpe4Poder" min="0">
+            </label>
+
+            <label>
+              Precisão
+              <input type="text" id="golpe4Precisao">
+            </label>
+
+            <label>
+              Efeito
+              <input type="text" id="golpe4Efeito">
+            </label>
+
+            <label>
+              Descrição
+              <textarea id="golpe4Descricao" rows="3"></textarea>
+            </label>
+
+            <p>Dados de dano: <strong id="golpe4Dados">—</strong></p>
+          </article>
+        </div>
+
+        <div id="bloqueioGolpe4" class="bloqueio-golpe">
+          <p>O quarto espaço de golpe será liberado no nível 38.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INVENTÁRIO -->
+    <section class="painel">
+      <h2>Inventário</h2>
+
+      <div class="lista-inventario">
+        <article class="item-inventario">
+          <label>
+            Item 1
+            <input type="text" id="item1Nome">
+          </label>
+          <label>
+            Quantidade
+            <input type="number" id="item1Quantidade" min="0" value="0">
+          </label>
+        </article>
+
+        <article class="item-inventario">
+          <label>
+            Item 2
+            <input type="text" id="item2Nome">
+          </label>
+          <label>
+            Quantidade
+            <input type="number" id="item2Quantidade" min="0" value="0">
+          </label>
+        </article>
+
+        <article class="item-inventario">
+          <label>
+            Item 3
+            <input type="text" id="item3Nome">
+          </label>
+          <label>
+            Quantidade
+            <input type="number" id="item3Quantidade" min="0" value="0">
+          </label>
+        </article>
+
+        <article class="item-inventario">
+          <label>
+            Item 4
+            <input type="text" id="item4Nome">
+          </label>
+          <label>
+            Quantidade
+            <input type="number" id="item4Quantidade" min="0" value="0">
+          </label>
+        </article>
+
+        <article class="item-inventario">
+          <label>
+            Item 5
+            <input type="text" id="item5Nome">
+          </label>
+          <label>
+            Quantidade
+            <input type="number" id="item5Quantidade" min="0" value="0">
+          </label>
+        </article>
+      </div>
+    </section>
+
+    <footer class="rodape-ficha">
+      <button onclick="salvarFicha()">Salvar alterações</button>
+    </footer>
+
+  </main>
+
+  <!-- TELA DE MORTE -->
+  <div id="telaMorte" class="tela-morte" hidden>
+    <div class="conteudo-morte">
+      <h2>Pokémon derrotado</h2>
+      <p>Este Pokémon chegou a 0 HP.</p>
+      <button onclick="resetarFicha()">Reiniciar ficha</button>
     </div>
+  </div>
 
-    <div class="item-inventario">
-        <input type="text" id="item2Nome" placeholder="Nome do item">
-        <input type="number" id="item2Quantidade" placeholder="Quantidade" min="0">
-    </div>
-
-    <div class="item-inventario">
-        <input type="text" id="item3Nome" placeholder="Nome do item">
-        <input type="number" id="item3Quantidade" placeholder="Quantidade" min="0">
-    </div>
-
-    <div class="item-inventario">
-        <input type="text" id="item4Nome" placeholder="Nome do item">
-        <input type="number" id="item4Quantidade" placeholder="Quantidade" min="0">
-    </div>
-
-    <div class="item-inventario">
-        <input type="text" id="item5Nome" placeholder="Nome do item">
-        <input type="number" id="item5Quantidade" placeholder="Quantidade" min="0">
-    </div>
-
-     <div class="item-inventario">
-        <input type="text" id="item5Nome" placeholder="Nome do item">
-        <input type="number" id="item5Quantidade" placeholder="Quantidade" min="0">
-    </div>
-    
-</div>
-
-<h2>Item Equipado</h2>
-
-<label for="itemEquipado">Item segurado pelo Pokémon</label>
-<input type="text" id="itemEquipado" placeholder="Nenhum">
-
-<h2>Condição</h2>
-
-<label for="condicao">Condição atual do Pokémon</label>
-
-<select id="condicao">
-    <option value="Normal">Normal</option>
-    <option value="Envenenado">☠️ Envenenado</option>
-    <option value="Paralisado">⚡ Paralisado</option>
-    <option value="Dormindo">😴 Dormindo</option>
-    <option value="Queimado">🔥 Queimado</option>
-    <option value="Confuso">🌀 Confuso</option>
-    <option value="Congelado">❄️ Congelado</option>
-</select>
-
-        <!-- SALVAR -->
-
-        <button
-            onclick="salvarFicha()"
-            style="
-                margin-top: 30px;
-                width: 100%;
-                padding: 15px;
-                font-size: 18px;
-            "
-        >
-            💾 Salvar ficha
-        </button>
-
-        <p id="mensagem"></p>
-
-    </main>
-<div id="telaMorte" class="tela-morte">
-    <div class="aviso-morte">
-
-        <h2>HAHAHA você morreu!</h2>
-
-        <p>Quer dizer...</p>
-
-        <p>Que coisa triste... boa sorte na proxima</p>
-
-        <button onclick="resetarFicha()">
-            RESETAR FICHA
-        </button>
-
-    </div>
-</div>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <script src="supabase.js"></script>
-
-    <script src="script.js"></script>
-
-    
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
 </body>
-
 </html>
